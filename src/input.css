@@ -1,0 +1,26 @@
+@import "tailwindcss";
+body{
+    /* font-family: 'D-DIN', 'Verdana', 'Arial', sans-serif; */
+    font-family: 'MyCustomFonts', sans-serif;
+}
+@font-face {
+    font-family: 'MyCustomFonts';
+    src: url('/font/RobotoMono-VariableFont_wght.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+   
+}
+/* @font-face {
+ font-family: 'MyCustom';
+    src: url('/font/SpaceX.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+} */
+@theme {
+    --font-custom: 'MyCustomFonts', sans-serif;
+    --font-custom2: 'D-DIN', 'Verdana', 'Arial', sans-serif;
+     /* --font-custom3: 'MyCustom', sans-serif; */
+     --font-custom4: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      --font-custom5:  'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+      --background-image-for-first-image: url('Revolutionizing_Space_Tech_Desktop_ec67ad03c2 (1).jpg')
+}
