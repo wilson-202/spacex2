@@ -24,3 +24,6 @@ body{
       --font-custom5:  'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
       --background-image-for-first-image: url('Revolutionizing_Space_Tech_Desktop_ec67ad03c2 (1).jpg')
 }
+/* *{
+    outline: 1px solid red !important;
+} */

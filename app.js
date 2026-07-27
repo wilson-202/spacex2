@@ -1,6 +1,6 @@
 const topCounter = document.querySelector('.topCounter')
-const secondTopCounter = document.querySelector('.secondTopCounter')
-const Counter2 = document.querySelector('.Counter2')
+const secondTopCounter = document.querySelectorAll('.secondTopCounter')
+const Counter2 = document.querySelectorAll('.Counter2')
 const topDate = document.querySelector('.topDate')
 const Sbar = document.querySelector('.Sbar')
 const SbarBtn = document.querySelector('.SbarBtn')
@@ -29,7 +29,10 @@ function startCountDown (){
         }
     }
 }
-    secondTopCounter.innerText = 'T-' + addZero(hour) + ':' + addZero(mins) + ':' + addZero(secs)
+secondTopCounter.forEach(function(timer) {
+        timer.innerText = 'T-' + addZero(hour) + ':' + addZero(mins) + ':' + addZero(secs)
+})
+    // secondTopCounter.innerText = 'T-' + addZero(hour) + ':' + addZero(mins) + ':' + addZero(secs)
     topCounter.innerText = 'T-' + addZero(hour) + ':' + addZero(mins) + ':' + addZero(secs)
 }
 startCountDown()
@@ -53,8 +56,9 @@ function secondStartCountDown (){
         }
     }
 }
-Counter2.innerText = 'T-' + addZero(hour2) + ':' + addZero(mins2) + ':' + addZero(secs2)
-
+Counter2.forEach((time)=> {
+        time.innerText = 'T-' + addZero(hour2) + ':' + addZero(mins2) + ':' + addZero(secs2)
+})
 }
 secondStartCountDown()
 secondCountDown = setInterval(secondStartCountDown, 1000);
@@ -72,9 +76,6 @@ window.addEventListener('scroll', function( ){
 
     }
 })
-
-
-
 const Ndate = new Date();
 const fDate = Ndate.toLocaleDateString('en-US', {
     year: 'numeric',
@@ -97,17 +98,21 @@ closeSbar.addEventListener('click', ()=>{
         Sbar.classList.remove('block')
     }
 })
+const sbarMore = document.querySelectorAll('.sbarMore')
+ const sbarMorechildren = document.querySelectorAll('.sbarMoreChild')
 
-
-const sbarMore = document.querySelector('.sbarMore')
-const sbarMoreChild = document.querySelector('.sbarMoreChild')
-
-sbarMore.addEventListener('click', ()=>{
-    if(sbarMoreChild.classList.contains('hidden')){
+sbarMore.forEach(function(btn, index){
+    btn.addEventListener('click', ()=>{
+       
+        const sbarMoreChild = sbarMorechildren[index]
+        if(sbarMoreChild){
+             if(sbarMoreChild.classList.contains('hidden')){
         sbarMoreChild.classList.remove('hidden')
         sbarMoreChild.classList.add('flex')
     }else{
          sbarMoreChild.classList.remove('flex')
         sbarMoreChild.classList.add('hidden')
     }
+        }
+    })
 })
