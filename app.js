@@ -1,6 +1,9 @@
 const topCounter = document.querySelector('.topCounter')
 const secondTopCounter = document.querySelector('.secondTopCounter')
 const Counter2 = document.querySelector('.Counter2')
+const topDate = document.querySelector('.topDate')
+const Sbar = document.querySelector('.Sbar')
+const SbarBtn = document.querySelector('.SbarBtn')
 let countDown = null;
 let secs =  59
 let mins = 14
@@ -67,5 +70,44 @@ window.addEventListener('scroll', function( ){
           if(header.classList.contains('invisible'))
           header.classList.remove('opacity-0', 'invisible','translate-y-0', 'transition-all', 'duration-300')
 
+    }
+})
+
+
+
+const Ndate = new Date();
+const fDate = Ndate.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+})
+topDate.innerText = fDate
+
+SbarBtn.addEventListener('click', ()=>{
+    if(Sbar.classList.contains('hidden')){
+        Sbar.classList.add('block')
+        Sbar.classList.remove('hidden')
+    }
+})
+
+const closeSbar = document.querySelector('.closeSbar')
+closeSbar.addEventListener('click', ()=>{
+     if(Sbar.classList.contains('block')){
+        Sbar.classList.add('hidden')
+        Sbar.classList.remove('block')
+    }
+})
+
+
+const sbarMore = document.querySelector('.sbarMore')
+const sbarMoreChild = document.querySelector('.sbarMoreChild')
+
+sbarMore.addEventListener('click', ()=>{
+    if(sbarMoreChild.classList.contains('hidden')){
+        sbarMoreChild.classList.remove('hidden')
+        sbarMoreChild.classList.add('flex')
+    }else{
+         sbarMoreChild.classList.remove('flex')
+        sbarMoreChild.classList.add('hidden')
     }
 })
