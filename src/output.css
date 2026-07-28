@@ -1212,6 +1212,11 @@
       margin-left: calc(var(--spacing) * 15);
     }
   }
+  .lg\:block {
+    @media (width >= 64rem) {
+      display: block;
+    }
+  }
   .lg\:hidden {
     @media (width >= 64rem) {
       display: none;
