@@ -279,6 +279,9 @@
   .mt-20 {
     margin-top: calc(var(--spacing) * 20);
   }
+  .mr-0\.5 {
+    margin-right: calc(var(--spacing) * 0.5);
+  }
   .mr-1 {
     margin-right: calc(var(--spacing) * 1);
   }
@@ -1205,6 +1208,11 @@
   .lg\:mr-1 {
     @media (width >= 64rem) {
       margin-right: calc(var(--spacing) * 1);
+    }
+  }
+  .lg\:mr-2 {
+    @media (width >= 64rem) {
+      margin-right: calc(var(--spacing) * 2);
     }
   }
   .lg\:ml-15 {
